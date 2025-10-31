@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de Confidentialité - Van Beach Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4da2;
+            --secondary: #f8b500;
+            --accent: #1a936f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        .page-header {
+            height: 300px;
+            background: linear-gradient(rgba(10, 77, 162, 0.7), rgba(10, 77, 162, 0.7)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .page-content {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .legal-section {
+            margin-bottom: 50px;
+        }
+
+        .legal-section h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .legal-section h3 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+        }
+
+        .legal-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .legal-section ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        .legal-section li {
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                padding: 20px 0;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Van<span>Beach</span>Resort</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Chambres & Suites</a></li>
+                    <li><a href="restaurant.html">Restaurant</a></li>
+                    <li><a href="spa.html">Spa & Bien-être</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Politique de Confidentialité</h1>
+            <p>Protection de vos données personnelles</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>1. Introduction</h2>
+                    <p>Van Beach Resort s'engage à protéger la vie privée de ses clients et utilisateurs. Cette
+                        politique de confidentialité explique comment nous collectons, utilisons et protégeons vos
+                        données personnelles.</p>
+                    <p>En utilisant nos services, vous acceptez les pratiques décrites dans cette politique.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>2. Données Collectées</h2>
+                    <h3>2.1. Données que vous nous fournissez</h3>
+                    <ul>
+                        <li>Informations d'identité (nom, prénom)</li>
+                        <li>Coordonnées (email, téléphone, adresse)</li>
+                        <li>Informations de paiement</li>
+                        <li>Préférences de séjour et régimes alimentaires</li>
+                        <li>Documents d'identité (pour vérification)</li>
+                    </ul>
+
+                    <h3>2.2. Données collectées automatiquement</h3>
+                    <ul>
+                        <li>Adresse IP et données de connexion</li>
+                        <li>Historique de navigation</li>
+                        <li>Données de localisation</li>
+                        <li>Informations sur l'appareil utilisé</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>3. Utilisation des Données</h2>
+                    <p>Nous utilisons vos données pour :</p>
+                    <ul>
+                        <li>Gérer vos réservations et séjours</li>
+                        <li>Vous fournir nos services</li>
+                        <li>Personnaliser votre expérience</li>
+                        <li>Vous envoyer des communications marketing (avec votre consentement)</li>
+                        <li>Améliorer nos services</li>
+                        <li>Respecter nos obligations légales</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>4. Partage des Données</h2>
+                    <p>Nous ne vendons pas vos données personnelles. Nous pouvons partager vos informations avec :</p>
+                    <ul>
+                        <li>Prestataires de services (système de paiement, hébergeur)</li>
+                        <li>Autorités légales (si requis par la loi)</li>
+                        <li>Partenaires commerciaux (uniquement avec votre consentement)</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>5. Sécurité des Données</h2>
+                    <p>Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour
+                        protéger vos données contre tout accès non autorisé, modification, divulgation ou destruction.
+                    </p>
+                    <p>Vos données de paiement sont chiffrées et stockées de manière sécurisée.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>6. Conservation des Données</h2>
+                    <p>Nous conservons vos données personnelles pendant la durée nécessaire aux finalités pour
+                        lesquelles elles ont été collectées, conformément aux obligations légales.</p>
+                    <ul>
+                        <li>Données de réservation : 5 ans après votre dernier séjour</li>
+                        <li>Données comptables : 10 ans</li>
+                        <li>Données de prospect : 3 ans après le dernier contact</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>7. Vos Droits</h2>
+                    <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+                    <ul>
+                        <li><strong>Droit d'accès :</strong> Obtenir une copie de vos données</li>
+                        <li><strong>Droit de rectification :</strong> Corriger des données inexactes</li>
+                        <li><strong>Droit à l'effacement :</strong> Supprimer vos données</li>
+                        <li><strong>Droit d'opposition :</strong> Vous opposer au traitement</li>
+                        <li><strong>Droit à la portabilité :</strong> Récupérer vos données</li>
+                        <li><strong>Droit de limitation :</strong> Limiter le traitement</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>8. Cookies</h2>
+                    <p>Notre site utilise différents types de cookies :</p>
+                    <ul>
+                        <li><strong>Cookies essentiels :</strong> Nécessaires au fonctionnement du site</li>
+                        <li><strong>Cookies analytiques :</strong> Pour analyser l'usage du site</li>
+                        <li><strong>Cookies de préférences :</strong> Pour mémoriser vos choix</li>
+                        <li><strong>Cookies marketing :</strong> Pour personnaliser les publicités</li>
+                    </ul>
+                    <p>Vous pouvez gérer vos préférences cookies via les paramètres de votre navigateur.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>9. Contact</h2>
+                    <div class="contact-info">
+                        <p>Pour exercer vos droits ou pour toute question concernant cette politique de confidentialité
+                            :</p>
+                        <p><strong>Délégué à la protection des données :</strong> Monsieur Jean Dupont</p>
+                        <p><strong>Email :</strong> dpo@vanbeachresort.com</p>
+                        <p><strong>Téléphone :</strong> +257 67 12 34 57</p>
+                        <p><strong>Adresse :</strong> 123 Avenue de la Plage, Bujumbura Kajaga, Burundi</p>
+                    </div>
+                </div>
+
+                <div class="legal-section">
+                    <h2>10. Modifications</h2>
+                    <p>Nous nous réservons le droit de modifier cette politique de confidentialité. Les modifications
+                        seront publiées sur cette page avec la date de mise à jour.</p>
+                    <p><strong>Date de dernière mise à jour :</strong> 15 janvier 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Van Beach Resort</h3>
+                    <p>123 Avenue de la Plage</p>
+                    <p>Bujumbura Kajaga, Burundi</p>
+                    <p>+257 67 12 34 56</p>
+                    <p>contact@vanbeachresort.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="chambres.html">Chambres & Suites</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="spa.html">Spa & Bien-être</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Informations Légales</h3>
+                    <ul class="footer-links">
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="confidentialite.html" class="active">Politique de confidentialité</a></li>
+                        <li><a href="cgu.html">CGU & CGV</a></li>
+                        <li><a href="plan-site.html">Plan du site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Van Beach Resort. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function () {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.padding = '20px 0';
+            }
+        });
+    </script>
+</body>
+
+</html>

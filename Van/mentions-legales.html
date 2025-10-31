@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions Légales - Van Beach Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4da2;
+            --secondary: #f8b500;
+            --accent: #1a936f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        .page-header {
+            height: 300px;
+            background: linear-gradient(rgba(10, 77, 162, 0.7), rgba(10, 77, 162, 0.7)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .page-content {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .legal-section {
+            margin-bottom: 50px;
+        }
+
+        .legal-section h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .legal-section h3 {
+            color: var(--dark);
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+        }
+
+        .legal-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .legal-section ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        .legal-section li {
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                padding: 20px 0;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Van<span>Beach</span>Resort</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Chambres & Suites</a></li>
+                    <li><a href="restaurant.html">Restaurant</a></li>
+                    <li><a href="spa.html">Spa & Bien-être</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Mentions Légales</h1>
+            <p>Informations légales concernant Van Beach Resort</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h2>1. Informations Générales</h2>
+                    <p><strong>Nom de l'entreprise :</strong> Van Beach Resort SARL</p>
+                    <p><strong>Forme juridique :</strong> Société à Responsabilité Limitée</p>
+                    <p><strong>Siège social :</strong> 123 Avenue de la Plage, Bujumbura Kajaga, Burundi</p>
+                    <p><strong>Numéro SIRET :</strong> 123 456 789 00012</p>
+                    <p><strong>Numéro TVA Intracommunautaire :</strong> 12 345 678 912</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>2. Hébergement du Site</h2>
+                    <p><strong>Hébergeur :</strong> OVH SAS</p>
+                    <p><strong>Adresse :</strong> Bujumbura - BURUNDI</p>
+                    <p><strong>Téléphone :</strong> +257 65 167 332</p>
+                    <p><strong>Site web :</strong> www.ovh.com</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>3. Propriété Intellectuelle</h2>
+                    <p>L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur
+                        et la propriété intellectuelle.</p>
+                    <p>Tous les droits de reproduction sont réservés, y compris pour les documents téléchargeables et
+                        les représentations iconographiques et photographiques.</p>
+                    <p>La reproduction de tout ou partie de ce site sur un support électronique quel qu'il soit est
+                        formellement interdite sans autorisation expresse du directeur de la publication.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>4. Protection des Données Personnelles</h2>
+                    <p>Conformément à la loi "Informatique et Libertés" du 6 janvier 1978 modifiée et au Règlement
+                        Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de
+                        rectification, de suppression et d'opposition aux données vous concernant.</p>
+                    <p>Pour exercer ces droits, vous pouvez nous contacter à :
+                        <strong>donnees-personnelles@vanbeachresort.com</strong>
+                    </p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>5. Cookies</h2>
+                    <p>Notre site utilise des cookies pour améliorer l'expérience utilisateur. En naviguant sur notre
+                        site, vous acceptez l'utilisation des cookies.</p>
+                    <p>Les cookies utilisés nous permettent de :</p>
+                    <ul>
+                        <li>Mémoriser vos préférences</li>
+                        <li>Analyser le trafic du site</li>
+                        <li>Améliorer nos services</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>6. Responsabilité</h2>
+                    <p>Van Beach Resort ne pourra être tenu responsable des dommages directs ou indirects résultant de
+                        l'utilisation de son site web.</p>
+                    <p>Les informations contenues sur ce site sont aussi précises que possible et le site est
+                        périodiquement remis à jour, mais peut cependant contenir des inexactitudes, des omissions ou
+                        des lacunes.</p>
+                </div>
+
+                <div class="legal-section">
+                    <h2>7. Contact</h2>
+                    <div class="contact-info">
+                        <p><strong>Email :</strong> contact@vanbeachresort.com</p>
+                        <p><strong>Téléphone :</strong> +257 67 12 34 56</p>
+                        <p><strong>Adresse :</strong> 123 Avenue de la Plage, Bujumbura Kajaga, Burundi</p>
+                    </div>
+                </div>
+
+                <div class="legal-section">
+                    <h2>8. Droit Applicable</h2>
+                    <p>Les présentes mentions légales sont régies par le droit français. En cas de litige, les tribunaux
+                        français seront seuls compétents.</p>
+                    <p><strong>Date de dernière mise à jour :</strong> 15 janvier 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Van Beach Resort</h3>
+                    <p>123 Avenue de la Plage</p>
+                    <p>Bujumbura Kajaga, Burundi</p>
+                    <p>+257 67 12 34 56</p>
+                    <p>contact@vanbeachresort.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="chambres.html">Chambres & Suites</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="spa.html">Spa & Bien-être</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Informations Légales</h3>
+                    <ul class="footer-links">
+                        <li><a href="mentions-legales.html" class="active">Mentions légales</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cgu.html">CGU & CGV</a></li>
+                        <li><a href="plan-site.html">Plan du site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Van Beach Resort. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function () {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.padding = '10px 0';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.padding = '20px 0';
+            }
+        });
+    </script>
+</body>
+
+</html>

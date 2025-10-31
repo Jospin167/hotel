@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan du Site - Van Beach Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4da2;
+            --secondary: #f8b500;
+            --accent: #1a936f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .page-header {
+            height: 300px;
+            background: linear-gradient(rgba(10, 77, 162, 0.7), rgba(10, 77, 162, 0.7)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .sitemap-content {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .sitemap-section {
+            margin-bottom: 50px;
+        }
+
+        .sitemap-section h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .sitemap-category {
+            margin-bottom: 30px;
+        }
+
+        .sitemap-category h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sitemap-category h3 i {
+            color: var(--primary);
+        }
+
+        .sitemap-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-left: 30px;
+        }
+
+        .sitemap-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: var(--light);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .sitemap-link:hover {
+            background: #e9ecef;
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .sitemap-link i {
+            margin-right: 10px;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .quick-access {
+            background: linear-gradient(135deg, var(--primary), #1a936f);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+        }
+
+        .quick-access h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            text-align: center;
+        }
+
+        .quick-link {
+            display: block;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .sitemap-links {
+                grid-template-columns: 1fr;
+                margin-left: 0;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Van<span>Beach</span>Resort</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Chambres & Suites</a></li>
+                    <li><a href="restaurant.html">Restaurant</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Plan du Site</h1>
+            <p>Navigation complète de Van Beach Resort</p>
+        </div>
+    </section>
+
+    <section class="sitemap-content">
+        <div class="container">
+            <div class="quick-access">
+                <h3>📋 Accès Rapide aux Pages Principales</h3>
+                <div class="quick-links">
+                    <a href="index.html" class="quick-link">🏠 Page d'Accueil</a>
+                    <a href="reservation.html" class="quick-link">📅 Réserver</a>
+                    <a href="contact.html" class="quick-link">📞 Contact</a>
+                    <a href="admin.html" class="quick-link">⚙️ Administration</a>
+                </div>
+            </div>
+
+            <div class="sitemap-section">
+                <h2>🌐 Navigation Principale</h2>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-home"></i> Accueil & Présentation</h3>
+                    <div class="sitemap-links">
+                        <a href="index.html" class="sitemap-link">
+                            <i class="fas fa-home"></i>Page d'Accueil
+                        </a>
+                        <a href="index.html#services" class="sitemap-link">
+                            <i class="fas fa-concierge-bell"></i>Nos Services
+                        </a>
+                        <a href="index.html#chambres" class="sitemap-link">
+                            <i class="fas fa-bed"></i>Chambres & Suites
+                        </a>
+                        <a href="index.html#temoignages" class="sitemap-link">
+                            <i class="fas fa-comments"></i>Témoignages
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-bed"></i> Hébergement</h3>
+                    <div class="sitemap-links">
+                        <a href="chambres.html" class="sitemap-link">
+                            <i class="fas fa-bed"></i>Chambres & Suites
+                        </a>
+                        <a href="chambres.html#deluxe" class="sitemap-link">
+                            <i class="fas fa-star"></i>Chambres Deluxe
+                        </a>
+                        <a href="chambres.html#junior" class="sitemap-link">
+                            <i class="fas fa-crown"></i>Suites Junior
+                        </a>
+                        <a href="chambres.html#presidentielle" class="sitemap-link">
+                            <i class="fas fa-gem"></i>Suite Présidentielle
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-utensils"></i> Restauration</h3>
+                    <div class="sitemap-links">
+                        <a href="restaurant.html" class="sitemap-link">
+                            <i class="fas fa-utensils"></i>Restaurant Principal
+                        </a>
+                        <a href="restaurant.html#carte" class="sitemap-link">
+                            <i class="fas fa-book"></i>Notre Carte
+                        </a>
+                        <a href="restaurant.html#chef" class="sitemap-link">
+                            <i class="fas fa-user-chef"></i>Notre Chef
+                        </a>
+                        <a href="restaurant.html#reservation" class="sitemap-link">
+                            <i class="fas fa-calendar-check"></i>Réserver une Table
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sitemap-section">
+                <h2>💆 Services & Équipements</h2>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-spa"></i> Bien-être</h3>
+                    <div class="sitemap-links">
+                        <a href="spa.html" class="sitemap-link">
+                            <i class="fas fa-spa"></i>Spa & Bien-être
+                        </a>
+                        <a href="spa.html#soins" class="sitemap-link">
+                            <i class="fas fa-hand-holding-heart"></i>Soins & Massages
+                        </a>
+                        <a href="spa.html#programmes" class="sitemap-link">
+                            <i class="fas fa-calendar-alt"></i>Programmes Détente
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-swimming-pool"></i> Loisirs</h3>
+                    <div class="sitemap-links">
+                        <a href="piscine.html" class="sitemap-link">
+                            <i class="fas fa-swimming-pool"></i>Piscine
+                        </a>
+                        <a href="activites.html" class="sitemap-link">
+                            <i class="fas fa-hiking"></i>Activités
+                        </a>
+                        <a href="plage.html" class="sitemap-link">
+                            <i class="fas fa-umbrella-beach"></i>Plage Privée
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-briefcase"></i> Événements</h3>
+                    <div class="sitemap-links">
+                        <a href="salles.html" class="sitemap-link">
+                            <i class="fas fa-building"></i>Salles de Réunion
+                        </a>
+                        <a href="evenements.html" class="sitemap-link">
+                            <i class="fas fa-glass-cheers"></i>Événements
+                        </a>
+                        <a href="mariages.html" class="sitemap-link">
+                            <i class="fas fa-ring"></i>Mariages
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sitemap-section">
+                <h2>📞 Contact & Informations</h2>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-info-circle"></i> Informations Pratiques</h3>
+                    <div class="sitemap-links">
+                        <a href="contact.html" class="sitemap-link">
+                            <i class="fas fa-address-book"></i>Contact
+                        </a>
+                        <a href="acces.html" class="sitemap-link">
+                            <i class="fas fa-map-marker-alt"></i>Accès & Plan
+                        </a>
+                        <a href="tarifs.html" class="sitemap-link">
+                            <i class="fas fa-euro-sign"></i>Tarifs
+                        </a>
+                        <a href="faq.html" class="sitemap-link">
+                            <i class="fas fa-question-circle"></i>FAQ
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-shield-alt"></i> Informations Légales</h3>
+                    <div class="sitemap-links">
+                        <a href="mentions-legales.html" class="sitemap-link">
+                            <i class="fas fa-gavel"></i>Mentions Légales
+                        </a>
+                        <a href="confidentialite.html" class="sitemap-link">
+                            <i class="fas fa-user-shield"></i>Confidentialité
+                        </a>
+                        <a href="cgu.html" class="sitemap-link">
+                            <i class="fas fa-file-contract"></i>CGU & CGV
+                        </a>
+                        <a href="plan-site.html" class="sitemap-link" style="color: var(--primary); font-weight: bold;">
+                            <i class="fas fa-sitemap"></i>Plan du Site
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sitemap-section">
+                <h2>⚙️ Administration</h2>
+                <div class="sitemap-category">
+                    <h3><i class="fas fa-cogs"></i> Espace Professionnel</h3>
+                    <div class="sitemap-links">
+                        <a href="admin-login.html" class="sitemap-link">
+                            <i class="fas fa-sign-in-alt"></i>Connexion Admin
+                        </a>
+                        <a href="admin.html" class="sitemap-link">
+                            <i class="fas fa-tachometer-alt"></i>Tableau de Bord
+                        </a>
+                        <a href="admin-reservations.html" class="sitemap-link">
+                            <i class="fas fa-calendar-check"></i>Gestion Réservations
+                        </a>
+                        <a href="admin-messages.html" class="sitemap-link">
+                            <i class="fas fa-envelope"></i>Messages Clients
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Van Beach Resort</h3>
+                    <p>123 Avenue de la Plage</p>
+                    <p>Bujumbura Kajaga, Burundi</p>
+                    <p>+257 67 12 34 56</p>
+                    <p>contact@vanbeachresort.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="chambres.html">Chambres & Suites</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Informations Légales</h3>
+                    <ul class="footer-links">
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cgu.html">CGU & CGV</a></li>
+                        <li><a href="plan-site.html" style="color: var(--secondary);">Plan du site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Van Beach Resort. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

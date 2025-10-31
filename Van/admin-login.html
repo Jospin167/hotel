@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin - Van Beach Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4da2;
+            --secondary: #f8b500;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), #1a936f);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .login-form input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #083a7a;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-error {
+            background: #fee;
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>Van<span>Beach</span>Resort</h1>
+            <p>Espace Administration</p>
+        </div>
+
+        <div class="alert alert-error" id="errorAlert" style="display: none;">
+            Identifiants incorrects
+        </div>
+
+        <form class="login-form" id="adminLoginForm">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Se connecter
+            </button>
+        </form>
+
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Retour au site
+        </a>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'admin' && password === 'admin123') {
+                localStorage.setItem('adminLoggedIn', 'true');
+
+                // Vérifier s'il y a une redirection vers le chat
+                const pendingChat = localStorage.getItem('pendingChat');
+                if (pendingChat) {
+                    try {
+                        const chatData = JSON.parse(pendingChat);
+                        localStorage.removeItem('pendingChat');
+
+                        // Créer la conversation si elle n'existe pas
+                        const conversations = JSON.parse(localStorage.getItem('chatConversations')) || [];
+                        if (!conversations.find(conv => conv.userId === chatData.userId)) {
+                            conversations.push({
+                                userId: chatData.userId,
+                                userName: chatData.userName,
+                                lastMessage: null,
+                                lastActivity: new Date().toISOString()
+                            });
+                            localStorage.setItem('chatConversations', JSON.stringify(conversations));
+                        }
+
+                        // Rediriger vers le dashboard avec indication de chat
+                        window.location.href = 'admin-dashboard.html?chat=' + chatData.userId;
+                    } catch (error) {
+                        console.error('Erreur lors du traitement du chat:', error);
+                        window.location.href = 'admin-dashboard.html';
+                    }
+                } else {
+                    window.location.href = 'admin-dashboard.html';
+                }
+            } else {
+                document.getElementById('errorAlert').style.display = 'block';
+            }
+        });
+
+        // Vérifier si l'admin est déjà connecté
+        if (localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'admin-dashboard.html';
+        }
+    </script>
+</body>
+
+</html>

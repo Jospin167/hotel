@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Gastronomique - Van Beach Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4da2;
+            --secondary: #f8b500;
+            --accent: #1a936f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #083a7a;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0a500;
+        }
+
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+
+        .page-header {
+            height: 500px;
+            background: linear-gradient(rgba(10, 77, 162, 0.8), rgba(10, 77, 162, 0.8)),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .page-header-content {
+            max-width: 800px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .restaurant-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .restaurant-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .restaurant-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .restaurant-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .restaurant-info h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .restaurant-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .chef-section {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin: 60px 0;
+        }
+
+        .chef-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .chef-image {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .chef-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .chef-info h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .chef-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 30px;
+        }
+
+        .menu-category {
+            display: none;
+        }
+
+        .menu-category.active {
+            display: block;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-info h4 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .item-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .item-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+
+        .horaires-section {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .horaires-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .horaire-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .horaire-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .horaire-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+
+        .reservation-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .reservation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.1);
+        }
+
+        .form-submit {
+            text-align: center;
+        }
+
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                padding: 20px 0;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .restaurant-hero,
+            .chef-content {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Van<span>Beach</span>Resort</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Chambres & Suites</a></li>
+                    <li><a href="restaurant.html">Restaurant</a></li>
+                    <li><a href="spa.html">Spa & Bien-être</a></li>
+                    <li><a href="regime.html" class="active">Régime</a></li>
+                    <li><a href="salles.html">Salles de Réunion</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Restaurant "La Table du Van"</h1>
+                <p>Une expérience gastronomique exceptionnelle au cœur de la Côte d'Azur</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section">
+        <div class="container">
+            <div class="restaurant-hero">
+                <div class="restaurant-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                        alt="Restaurant Van Beach">
+                </div>
+                <div class="restaurant-info">
+                    <h2>Excellence Culinaire</h2>
+                    <p>Notre restaurant gastronomique vous propose une cuisine méditerranéenne raffinée, mettant en
+                        valeur les produits frais de notre région. Sous la direction de notre chef étoilé, chaque plat
+                        est une œuvre d'art culinaire.</p>
+                    <p>Dégustez nos créations dans un cadre élégant avec vue panoramique sur la mer, ou optez pour notre
+                        terrasse en bord de piscine pour une expérience plus décontractée.</p>
+                    <div style="margin-top: 30px;">
+                        <a href="#reservation" class="btn btn-large">Réserver une table</a>
+                        <a href="#menu" class="btn btn-secondary btn-large">Voir le menu</a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="chef-section">
+                <div class="chef-content">
+                    <div class="chef-image">
+                        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+                            alt="Chef Éric Laurent">
+                    </div>
+                    <div class="chef-info">
+                        <h3>Chef Éric Laurent</h3>
+                        <span class="chef-title">Chef Étoilé Michelin</span>
+                        <p>Avec plus de 20 ans d'expérience dans les plus grandes tables de France, le Chef Éric Laurent
+                            a rejoint Van Beach Resort pour créer une cuisine authentique et innovante.</p>
+                        <p>"Mon inspiration vient des produits locaux et de la richesse de la Méditerranée. Chaque plat
+                            raconte une histoire, celle de notre terroir et de notre passion."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section bg-light" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Carte</h2>
+                <p>Découvrez nos créations culinaires élaborées avec des produits frais et de saison</p>
+            </div>
+
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="entrees">Entrées</button>
+                <button class="category-btn" data-category="plats">Plats Principaux</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="vins">Carte des Vins</button>
+            </div>
+
+            <div class="menu-items">
+
+                <div class="menu-category active" id="entrees">
+                    <h3>Entrées</h3>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Tartare de Thon Rouge</h4>
+                            <p class="item-description">Thon rouge de Méditerranée, avocat, gingembre confit, sauce soja
+                            </p>
+                        </div>
+                        <div class="item-price">28€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Foie Gras Maison</h4>
+                            <p class="item-description">Foie gras de canard, chutney de figues, pain brioché toasté</p>
+                        </div>
+                        <div class="item-price">32€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Burrata Crémeuse</h4>
+                            <p class="item-description">Burrata di Buffala, tomates confites, pesto basilic, huile
+                                d'olive vierge</p>
+                        </div>
+                        <div class="item-price">24€</div>
+                    </div>
+                </div>
+
+
+                <div class="menu-category" id="plats">
+                    <h3>Plats Principaux</h3>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Filet de Loup de Mer</h4>
+                            <p class="item-description">Loup de mer grillé, risotto aux asperges, émulsion au citron
+                                vert</p>
+                        </div>
+                        <div class="item-price">42€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Carré d'Agneau de Sisteron</h4>
+                            <p class="item-description">Carré d'agneau rôti, gratin dauphinois, jus réduit au romarin
+                            </p>
+                        </div>
+                        <div class="item-price">48€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Ravioles de Homard</h4>
+                            <p class="item-description">Ravioles de homard breton, bisque de crustacés, ciboulette</p>
+                        </div>
+                        <div class="item-price">52€</div>
+                    </div>
+                </div>
+
+
+                <div class="menu-category" id="desserts">
+                    <h3>Desserts</h3>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Sphère Chocolat Grand Cru</h4>
+                            <p class="item-description">Sphère chocolat Guanaja, cœur coulant caramel beurre salé</p>
+                        </div>
+                        <div class="item-price">16€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Soufflé Grand Marnier</h4>
+                            <p class="item-description">Soufflé léger au Grand Marnier, glace vanille de Madagascar</p>
+                        </div>
+                        <div class="item-price">18€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Assiette de Fromages Affinés</h4>
+                            <p class="item-description">Sélection de fromages de la région, confiture de figues</p>
+                        </div>
+                        <div class="item-price">22€</div>
+                    </div>
+                </div>
+
+
+                <div class="menu-category" id="vins">
+                    <h3>Carte des Vins</h3>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Château Margaux 2015</h4>
+                            <p class="item-description">Grand Cru Classé, Margaux - Bordeaux</p>
+                        </div>
+                        <div class="item-price">380€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Domaine de la Romanée-Conti 2012</h4>
+                            <p class="item-description">Bourgogne Rouge - Côte de Nuits</p>
+                        </div>
+                        <div class="item-price">950€</div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h4>Château d'Esclans Whispering Angel</h4>
+                            <p class="item-description">Rosé - Côtes de Provence</p>
+                        </div>
+                        <div class="item-price">65€</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="horaires-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Horaires d'Ouverture</h2>
+                <p style="color: rgba(255,255,255,0.9);">Profitez de notre restaurant tout au long de la journée</p>
+            </div>
+            <div class="horaires-grid">
+                <div class="horaire-item">
+                    <h4>Petit-Déjeuner</h4>
+                    <p>7h00 - 11h00</p>
+                </div>
+                <div class="horaire-item">
+                    <h4>Déjeuner</h4>
+                    <p>12h00 - 15h00</p>
+                </div>
+                <div class="horaire-item">
+                    <h4>Dîner</h4>
+                    <p>19h00 - 23h00</p>
+                </div>
+                <div class="horaire-item">
+                    <h4>Brunch du Dimanche</h4>
+                    <p>11h00 - 16h00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="reservation-section" id="reservation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Réserver une Table</h2>
+                <p>Assurez-vous d'avoir une place dans notre restaurant</p>
+            </div>
+            <form class="reservation-form">
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Date de réservation</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Heure</label>
+                    <select id="time" required>
+                        <option value="">Choisir une heure</option>
+                        <option value="12:00">12:00</option>
+                        <option value="12:30">12:30</option>
+                        <option value="13:00">13:00</option>
+                        <option value="19:00">19:00</option>
+                        <option value="19:30">19:30</option>
+                        <option value="20:00">20:00</option>
+                        <option value="20:30">20:30</option>
+                        <option value="21:00">21:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Nombre de personnes</label>
+                    <select id="guests" required>
+                        <option value="1">1 personne</option>
+                        <option value="2" selected>2 personnes</option>
+                        <option value="3">3 personnes</option>
+                        <option value="4">4 personnes</option>
+                        <option value="5">5 personnes</option>
+                        <option value="6">6 personnes</option>
+                        <option value="7">7 personnes</option>
+                        <option value="8">8 personnes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Demandes spéciales</label>
+                    <textarea id="message" rows="4" placeholder="Allergies, anniversaire, etc."></textarea>
+                </div>
+                <div class="form-submit">
+                    <button type="submit" class="btn btn-large">Réserver ma table</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Van Beach Resort</h3>
+                    <p>123 Avenue de la Plage</p>
+                    <p>Bujumbura Kajaga,Burundi</p>
+                    <p>+257 67 12 34 56</p>
+                    <p>contact@vanbeachresort.com</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="chambres.html">Chambres & Suites</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="spa.html">Spa & Bien-être</a></li>
+                        <li><a href="piscine.html">Piscine</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="salles.html">Salles de Réunion</a></li>
+                        <li><a href="evenements.html">Événements</a></li>
+                        <li><a href="activites.html">Activités</a></li>
+                        <li><a href="transport.html">Transport</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Informations Légales</h3>
+                    <ul class="footer-links">
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cgu.html">CGU & CGV</a></li>
+                        <li><a href="plan-site.html">Plan du site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Van Beach Resort. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function () {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const menuCategories = document.querySelectorAll('.menu-category');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                menuCategories.forEach(cat => cat.classList.remove('active'));
+
+
+                this.classList.add('active');
+
+
+                const categoryId = this.getAttribute('data-category');
+                document.getElementById(categoryId).classList.add('active');
+            });
+        });
+
+
+        document.querySelector('.reservation-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            const message = document.getElementById('message').value;
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+
+            submitBtn.textContent = 'Réservation en cours...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                submitBtn.textContent = 'Réservé !';
+                submitBtn.style.background = 'var(--accent)';
+
+                setTimeout(() => {
+
+                    saveRestaurantReservation(name, email, phone, date, time, guests, message);
+
+                    alert('Votre réservation a été envoyée ! Nous vous confirmons par email dans les plus brefs délais.');
+
+
+                    this.reset();
+                    document.getElementById('date').min = today;
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.background = '';
+                    submitBtn.disabled = false;
+                }, 1000);
+            }, 2000);
+        });
+
+
+        function saveRestaurantReservation(name, email, phone, date, time, guests, message) {
+            const reservation = {
+                id: Date.now(),
+                type: 'restaurant',
+                category: 'Réservation Restaurant',
+                name: name,
+                email: email,
+                phone: phone,
+                date: date,
+                time: time,
+                guests: parseInt(guests),
+                message: message,
+                status: 'new',
+                dateCreated: new Date().toISOString(),
+                source: 'restaurant.html'
+            };
+
+
+            const reservations = JSON.parse(localStorage.getItem('restaurantReservations')) || [];
+            reservations.push(reservation);
+            localStorage.setItem('restaurantReservations', JSON.stringify(reservations));
+
+            console.log('Réservation restaurant sauvegardée:', reservation);
+        }
+
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR');
+        }
+
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.menu-item, .chef-section, .horaire-item').forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+
+        function initializeDemoData() {
+            if (!localStorage.getItem('restaurantReservations')) {
+                const demoReservations = [
+                    {
+                        id: 1,
+                        type: 'restaurant',
+                        category: 'Réservation Restaurant',
+                        name: 'Sophie Martin',
+                        email: 'sophie.martin@email.com',
+                        phone: '01 23 45 67 89',
+                        date: '2024-01-20',
+                        time: '20:00',
+                        guests: 2,
+                        message: 'Anniversaire de mariage, table romantique souhaitée',
+                        status: 'confirmed',
+                        dateCreated: '2024-01-15T14:30:00Z',
+                        source: 'restaurant.html'
+                    },
+                    {
+                        id: 2,
+                        type: 'restaurant',
+                        category: 'Réservation Restaurant',
+                        name: 'Thomas Leroy',
+                        email: 'thomas.leroy@email.com',
+                        phone: '06 12 34 56 78',
+                        date: '2024-01-25',
+                        time: '19:30',
+                        guests: 4,
+                        message: 'Dîner d\'affaires',
+                        status: 'pending',
+                        dateCreated: '2024-01-18T10:15:00Z',
+                        source: 'restaurant.html'
+                    }
+                ];
+                localStorage.setItem('restaurantReservations', JSON.stringify(demoReservations));
+            }
+        }
+
+
+        initializeDemoData();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGU & CGV - Van Beach Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a4da2;
+            --secondary: #f8b500;
+            --accent: #1a936f;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .page-header {
+            height: 300px;
+            background: linear-gradient(rgba(10, 77, 162, 0.7), rgba(10, 77, 162, 0.7)),
+                url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .legal-content {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .legal-section {
+            margin-bottom: 50px;
+        }
+
+        .legal-section h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .legal-section h3 {
+            color: var(--dark);
+            margin: 25px 0 15px 0;
+            font-size: 1.3rem;
+        }
+
+        .legal-section p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .legal-section ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        .legal-section li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin: 20px 0;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .legal-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1>Van<span>Beach</span>Resort</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="chambres.html">Chambres & Suites</a></li>
+                    <li><a href="restaurant.html">Restaurant</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Conditions Générales</h1>
+            <p>Conditions d'Utilisation et de Vente</p>
+        </div>
+    </section>
+
+    <section class="legal-content">
+        <div class="container">
+            <div class="legal-section">
+                <h2>Conditions Générales d'Utilisation (CGU)</h2>
+
+                <h3>1. Acceptation des conditions</h3>
+                <p>L'utilisation du site Van Beach Resort implique l'acceptation pleine et entière des conditions
+                    générales d'utilisation décrites ci-après.</p>
+
+                <h3>2. Services fournis</h3>
+                <p>Le site Van Beach Resort a pour objet de fournir des informations concernant l'ensemble des activités
+                    de l'établissement.</p>
+
+                <h3>3. Propriété intellectuelle</h3>
+                <p>Tous les éléments du site, notamment les textes, présentations, illustrations, photographies,
+                    arborescences et mise en forme sont la propriété de Van Beach Resort.</p>
+
+                <h3>4. Limitations de responsabilité</h3>
+                <p>Van Beach Resort ne pourra être tenu responsable des dommages directs et indirects causés au matériel
+                    de l'utilisateur.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Conditions Générales de Vente (CGV)</h2>
+
+                <h3>1. Objet</h3>
+                <p>Les présentes conditions générales de vente s'appliquent à toutes les réservations effectuées sur le
+                    site Van Beach Resort.</p>
+
+                <h3>2. Tarifs</h3>
+                <p>Les tarifs sont indiqués en euros et comprennent la TVA. Van Beach Resort se réserve le droit de
+                    modifier ses tarifs à tout moment.</p>
+
+                <h3>3. Réservation</h3>
+                <p>La réservation est considérée comme ferme et définitive après versement d'un acompte de 30% du
+                    montant total du séjour.</p>
+
+                <h3>4. Paiement</h3>
+                <p>Le solde du séjour est payable à l'arrivée dans l'établissement. Les moyens de paiement acceptés sont
+                    : carte bancaire, espèces, virement bancaire.</p>
+
+                <div class="highlight-box">
+                    <h3>🏨 Conditions d'Annulation</h3>
+                    <p><strong>Plus de 30 jours avant arrivée :</strong> Remboursement intégral</p>
+                    <p><strong>15 à 30 jours avant arrivée :</strong> 50% de frais</p>
+                    <p><strong>Moins de 15 jours avant arrivée :</strong> 100% de frais</p>
+                </div>
+
+                <h3>5. Arrivée et départ</h3>
+                <p><strong>Arrivée :</strong> À partir de 15h00</p>
+                <p><strong>Départ :</strong> Avant 12h00</p>
+
+                <h3>6. Annulation</h3>
+                <p>Toute annulation doit être notifiée par écrit. Les conditions d'annulation sont précisées lors de la
+                    réservation.</p>
+
+                <h3>7. Responsabilité</h3>
+                <p>Van Beach Resort décline toute responsabilité en cas de vol, perte ou dégradation des effets
+                    personnels des clients.</p>
+
+                <h3>8. Litiges</h3>
+                <p>En cas de litige, le client s'adressera en priorité à la direction de l'établissement pour trouver
+                    une solution amiable.</p>
+            </div>
+
+            <div class="legal-section">
+                <h2>Politique d'Annulation Spéciale COVID-19</h2>
+                <div class="highlight-box">
+                    <p>En raison de la situation sanitaire exceptionnelle, Van Beach Resort applique une politique
+                        d'annulation flexible :</p>
+                    <ul>
+                        <li>Annulation sans frais jusqu'à 48h avant l'arrivée en cas de restrictions gouvernementales
+                        </li>
+                        <li>Report possible sans frais jusqu'à 6 mois</li>
+                        <li>Remboursement intégral en cas de confinement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="legal-section">
+                <h2>Contact</h2>
+                <p>Pour toute question concernant nos CGU/CGV, contactez-nous :</p>
+                <p><strong>Email :</strong> legal@vanbeachresort.com</p>
+                <p><strong>Téléphone :</strong> +257 67 12 34 56</p>
+                <p><strong>Adresse :</strong> 123 Avenue de la Plage, Bujumbura Kajaga, Burundi</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Van Beach Resort</h3>
+                    <p>123 Avenue de la Plage</p>
+                    <p>Bujumbura Kajaga, Burundi</p>
+                    <p>+257 67 12 34 56</p>
+                    <p>contact@vanbeachresort.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="chambres.html">Chambres & Suites</a></li>
+                        <li><a href="restaurant.html">Restaurant</a></li>
+                        <li><a href="spa.html">Spa & Bien-être</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Informations Légales</h3>
+                    <ul class="footer-links">
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+                        <li><a href="cgu.html" style="color: var(--secondary);">CGU & CGV</a></li>
+                        <li><a href="plan-site.html">Plan du site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Van Beach Resort. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
